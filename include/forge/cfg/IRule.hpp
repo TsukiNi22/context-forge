@@ -39,7 +39,7 @@ class IRule: private utils::security::observer::Observer<"IRule"> {
         // ---------- Pre-Function -------- //
         virtual void std::string name(void) const;
         virtual void load(cons libconfig::Setting& s);
-        virtual void format(std::string& s);
+        virtual void format(std::string& content);
 
         // ------------ Operator ---------- //
         IRule& operator=(const IRule& other) = delete;
