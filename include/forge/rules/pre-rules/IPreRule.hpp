@@ -8,7 +8,7 @@
  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝
 
 Edition:
-##  @date 20/09/2026 by @author Tsukini
+##  @date 22/09/2026 by @author Tsukini
 
 File Name:
 ##  @file IPreRule.hpp
@@ -35,7 +35,7 @@ namespace forge::rules { // namespace start
 class IPreRule: public forge::rules::AInstruction {
     public:
         // ---------- Pre-Function -------- //
-        virtual void format(const std::string& bin, std::string& content);
+        virtual void format(const std::string& bin, std::string& content) = 0;
 
         // ------------ Operator ---------- //
         IPreRule& operator=(const IPreRule& other) = delete;
