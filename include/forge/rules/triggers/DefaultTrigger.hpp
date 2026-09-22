@@ -27,13 +27,21 @@ File Description:
     /* type */
     #include "ITrigger.hpp"     // forge::rules::ITrigger
     #include <libconfig.h++>    // libconfig::Setting
+    #include <optional>         // std::optional
+    #include <vector>           // std::vector
     #include <string>           // std::string
+    #include <regex>            // std::regex
 
 namespace forge::rules { // namespace start
 //----------------------------------------------------------------//
 /* CLASS */
 
 class DefaultTrigger: public forge::rules::ITrigger {
+    private:
+        std::vector<std::string> _bin;
+        std::optional<std::regex> _contains;
+        std::optional<std::regex> _match;
+
     public:
         // ---------- Pre-Function -------- //
         void load(const libconfig::Setting& s) final;

@@ -8,7 +8,7 @@
  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝
 
 Edition:
-##  @date 22/09/2026 by @author Tsukini
+##  @date 23/09/2026 by @author Tsukini
 
 File Name:
 ##  @file LnRule.hpp
@@ -25,8 +25,9 @@ File Description:
     /* INCLUDE */
 
     /* type */
-    #include "IRule.hpp"     // forge::rules::IRule
+    #include "IRule.hpp"        // forge::rules::IRule
     #include <libconfig.h++>    // libconfig::Setting
+    #include <optional>         // std::optional
     #include <string>           // std::string
 
 namespace forge::rules { // namespace start
@@ -34,6 +35,10 @@ namespace forge::rules { // namespace start
 /* CLASS */
 
 class LnRule: public forge::rules::IRule {
+    private:
+        std::optional<int> _head;
+        std::optional<int> _tail;
+
     public:
         // ---------- -Function -------- //
         void load(const libconfig::Setting& s) final;
@@ -49,7 +54,7 @@ class LnRule: public forge::rules::IRule {
         LnRule(LnRule&& other) = delete;
 
         // ----------- Destructor --------- //
-        virtual ~LnRule() = default;
+        ~LnRule() = default;
 };
 
 } // namespace end
